@@ -86,6 +86,15 @@
   textarea {
     font-weight: 600;
   }
+
+  .website-card-visual {
+    aspect-ratio: 16 / 10;
+  }
+
+  .website-card-body {
+    min-height: 240px;
+    padding: 22px;
+  }
 }
 
 /* Mobile readability: strong, opaque type on light backgrounds. */
@@ -1258,14 +1267,14 @@ h3 {
 }
 
 .website-card {
-  min-height: 330px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 28px;
+  gap: 0;
+  padding: 0;
   border: 1px solid var(--line);
   background: rgba(255, 252, 248, 0.82);
+  overflow: hidden;
   transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
 }
 
@@ -1273,6 +1282,64 @@ h3 {
   transform: translateY(-8px);
   border-color: rgba(184, 155, 114, 0.6);
   box-shadow: var(--shadow);
+}
+
+.website-card-visual {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: #141414;
+}
+
+.website-card-visual::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e9e0d4;
+  box-shadow: 13px 0 #c4a775, 26px 0 rgba(255, 255, 255, 0.55);
+}
+
+.website-card-visual::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-top: 28px solid rgba(12, 12, 12, 0.92);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.website-card-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.website-card:hover .website-card-visual img {
+  transform: scale(1.035);
+  filter: saturate(1.06) contrast(1.02);
+}
+
+.website-card-visual-concept img {
+  object-position: 86% center;
+}
+
+.website-card-body {
+  min-height: 300px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px 28px 28px;
 }
 
 .website-card span {
@@ -1297,6 +1364,13 @@ h3 {
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.16em;
+}
+
+.website-card-body > a {
+  width: fit-content;
+  margin-top: auto;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(27, 26, 24, 0.35);
 }
 
 .template-showcase {
