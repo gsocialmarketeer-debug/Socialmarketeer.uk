@@ -1262,11 +1262,12 @@ h3 {
 
 .website-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
 }
 
 .website-card {
+  grid-column: span 2;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -1276,6 +1277,11 @@ h3 {
   background: rgba(255, 252, 248, 0.82);
   overflow: hidden;
   transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+}
+
+.website-card:nth-child(4),
+.website-card:nth-child(5) {
+  grid-column: span 3;
 }
 
 .website-card:hover {
@@ -1289,7 +1295,7 @@ h3 {
   display: grid;
   place-items: center;
   aspect-ratio: 16 / 10;
-  padding: 30px 28px 34px;
+  padding: 24px 22px 28px;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background: #e9e5df;
@@ -1299,8 +1305,8 @@ h3 {
   content: "";
   position: absolute;
   z-index: 3;
-  top: 39px;
-  left: 39px;
+  top: 33px;
+  left: 33px;
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -2122,6 +2128,16 @@ details p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .website-card,
+  .website-card:nth-child(4),
+  .website-card:nth-child(5) {
+    grid-column: span 1;
+  }
+
+  .website-card:last-child {
+    grid-column: 1 / -1;
+  }
+
   .editorial-cards,
   .about-grid,
   .studio-panel,
@@ -2336,6 +2352,10 @@ details p {
   .timeline,
   .inquiry-form {
     grid-template-columns: 1fr;
+  }
+
+  .website-card:last-child {
+    grid-column: auto;
   }
 
   .image-stack {
